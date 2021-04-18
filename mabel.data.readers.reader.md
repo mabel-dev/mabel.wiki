@@ -1,0 +1,65 @@
+## _CLASS: Reader ()_ 
+Reads records from a data store, opinionated toward Google Cloud Storage but a filesystem reader is available to assist with local development.
+ 
+The Reader will iterate over a set of files and return them to the caller as a single stream of records. The files can be read from a single folder or can be matched over a set of date/time formatted folder names. This is useful to read over a set of logs. The date range is provided as part of the call; this is essentially a way to partition the data by date/time.
+ 
+The reader can filter records to return a subset, for JSON formatted data the records can be converted to dictionaries before filtering. JSON data can also be used to select columns, so not all read data is returned.
+ 
+The reader does not support aggregations, calculations or grouping of data, it is a log reader and returns log entries. The reader can convert a set into _Pandas_ dataframe, or the _dictset_ helper library can perform some activities on the set in a more memory efficient manner.
+ 
+### Note 
+ 
+- **Different _inner_readers_ may take or require additional parameters.**  
+ 
+### Parameters 
+ 
+- **select**   -  list of strings (optional)   
+A list of the names of the columns to return from the dataset, the default is all columns 
+- **dataset**   -  string   
+The path to the data 
+- **where**   -  callable (optional)   
+A method (function or lambda expression) to filter the returned records, where the function returns True the record is returned, False the record is skipped. The default is all records 
+- **inner_reader**   -  BaseReader (optional)   
+The reader class to perform the data access Operators, the default is GoogleCloudStorageReader 
+- **row_format**   -  string (optional)   
+Controls how the data is interpretted. 'json' will parse to a dictionary before _select_ or _where_ is applied, 'text' will just return the line that has been read, 'block' will return the content of a file as a record. the default is 'json'. 
+- **start_date**   -  datetime (optional)   
+The starting date of the range to read over - if used with _date_range_, this value will be preferred, default is today 
+- **end_date**   -  datetime (optional)   
+The end date of the range to read over - if used with _date_range_, this value will be preferred, default is today 
+- **thread_count**   -  integer (optional)   
+Use multiple threads to read data files, the default is to not use additional threads, the maximum number of threads is 8 
+- **step_back_days**   -  integer (optional)   
+The number of days to look back if data for the current date is not available. 
+- **fork_processes**   -  boolean (experimental)   
+**DO NOT USE** Create parallel processes to read data files
+ 
+### Yields 
+ 
+- **dictionary (string if data format is 'text')**  
+ 
+### Raises 
+ 
+- **TypeError**   
+Reader _select_ parameter must be a list 
+- **TypeError**   
+Reader _where_ parameter must be Callable or None 
+- **TypeError**   
+Data format unsupported 
+- **InvalidCombinationError**   
+Forking and Threading can not be used at the same time 
+## _read_line ()_ 
+Read the next line from the _Reader_.
+ 
+### Returns 
+ 
+- **dictionary (or string)**   
+## _to_pandas ()_ 
+Load the contents of the _Reader_ to a _Pandas_ DataFrame.
+ 
+### Returns 
+ 
+- **Pandas DataFrame**   
+
+
+_this file has been automatically generated_
