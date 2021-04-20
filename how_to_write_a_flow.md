@@ -12,9 +12,9 @@ Operators are steps in flows which describe an action to perform on data.
 
 `mabel` cames with a number Operators:
 
-- [FilterOperator](mabel.operators.filter_operator.md) - only allows match data
+- [FilterOperator](mabel.operators.filter_operator) - only allows match data
 pass through the Operator
-- [ValidatorOperator](mabel.operators.validator_operator.md) - tests a 
+- [ValidatorOperator](mabel.operators.validator_operator) - tests a 
 dictionary against a schema
 
 As well as a set of Operators for writing data to different datastore
@@ -105,7 +105,7 @@ paths must conclude with an `EndOperator`)
 The `>` instruction suits most situations and helps to ensure flows are built
 correctly, but if required flows can be created, or ammended, manually.
 
-Three functions exist in [mabel.flows.Flow](mabel.flows.flow.md) to create or
+Three functions exist in [mabel.flows.Flow](mabel.flows.flow) to create or
 update flows - there are no functions available to edit or remove existing
 Operators or Links.
 

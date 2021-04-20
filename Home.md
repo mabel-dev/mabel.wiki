@@ -2,7 +2,7 @@ Welcome to the mabel wiki!
 
 ## How To Guides
 
-[How to write a flow](how_to_write_a_flow.md)
+[How to write a flow](how_to_write_a_flow)
 
 ## What Is In It?
 
