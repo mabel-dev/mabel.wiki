@@ -1,6 +1,8 @@
 Welcome to the mabel wiki!
 
+## How To Guides
 
+[How to write a flow](how_to.write_a_flow.md)
 
 ## What Is In It?
 

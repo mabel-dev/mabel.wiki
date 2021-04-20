@@ -1,12 +1,10 @@
 
+- blob
+- dataset
+- datastore
+- frame
+- partition
 
-blob
-dataset
-datastore
-frame
-partition
-
-
-flow
-run
-operator
+- flow
+- run
+- operator
