@@ -20,10 +20,6 @@ The GraphML file to load
 ### Returns 
  
 - **Graph**   
-## __load_node_file (path)_ 
-load the node information from a file 
-## __load_edge_file (path)_ 
-load the edge information from a file 
 ## _load (path)_ 
 Load a saved Diablo graph.
  
@@ -35,8 +31,6 @@ The path to the folder containing the Graph files
 ### Returns 
  
 - **Graph**   
-## __make_a_list (obj)_ 
-internal helper method 
 
 
 _this file has been automatically generated_

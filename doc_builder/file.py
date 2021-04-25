@@ -50,7 +50,9 @@ def process_file(filepath, title):
                     cache += create_md_content(child_node, title=child_node.name)
 
         if isinstance(node, ast.FunctionDef):
-            cache += create_md_content(node, title=node.name)
+            if not node.name.startswith('_'):
+                print('method:', node.name)
+                cache += create_md_content(node, title=node.name)
 
     return cache
 
