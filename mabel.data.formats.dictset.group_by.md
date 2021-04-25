@@ -26,7 +26,11 @@ The function to aggregate with
  
 ### Examples 
  
-- **maxes = grouped.aggregate('age', max)**   means = grouped.aggregate('age', maths.mean) 
+~~~python
+maxes = grouped.aggregate('age', max)  
+means = grouped.aggregate('age', maths.mean)
+~~~
+ 
 ## _apply (method)_ 
 Apply a function to all groups
  

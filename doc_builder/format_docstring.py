@@ -26,6 +26,8 @@ def strip_non_alpha_num(raw):
 
 def create_md_content(node, title=None, cls=False):
 
+    current_header = ''
+
     if title != node.name:
         print(node.name, isinstance(node, ast.FunctionDef), ', '.join([a.arg for a in node.args.args if a.arg != 'self']))
 
@@ -55,20 +57,30 @@ def create_md_content(node, title=None, cls=False):
         
         header = [h for h in known_headers if strip_non_alpha_num(line.lower()) == h]
         if len(header) == 1:
-            cache += ' \n### ' + header.pop().title() + ' \n'
+            if current_header in ['Example', 'Examples']:
+                cache += '\n~~~\n'
+            current_header = header.pop().title()
+            cache += ' \n### ' + current_header + ' \n'
             last_indent = 100
             continue
     
         if last_indent == indent:
             # if its the same indent, its a line continuation
-            cache += (' ' + line)
+            if current_header in ['Example', 'Examples']:
+                cache += '\n' + line
+            else:
+                cache += ' ' + line
         else:
             if last_indent > indent:
                 # this is an inner_header
                 parts = line.split(':')
                 for index, part in enumerate(parts):
                     if index == 0 and len(part.split()) > 0:
-                        cache += ' \n- **' + part + '**  '
+                        print("********", current_header)
+                        if current_header not in ['Example', 'Examples']:
+                            cache += ' \n- **' + part + '**  '
+                        else:
+                            cache += ' \n~~~python\n' + part + '  '
                     elif len(part.split()) == 0:
                         pass
                     else:
@@ -78,6 +90,9 @@ def create_md_content(node, title=None, cls=False):
                 cache += ' \n' + line
 
         last_indent = indent
+
+    if current_header in ['Example', 'Examples']:
+        cache += '\n~~~\n'
 
     #print(cache)
     return cache + ' \n'
