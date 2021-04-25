@@ -1,4 +1,9 @@
 ## _CLASS: ProfileDataOperator (schema, inner_writer)_ 
+ProfileData Operator is designed to profile streaming data this is done with some approximation, especially when summarizations would require all of the values such as counting unique values or binning values.
+ 
+It starts summarizing from 10,000 values. So small datasets should be more accurate.
+ 
+Some measures will be pretty much useless the closer it gets to 5,000,000 records. 
 ## _execute (data, context)_ 
 ## _finalize (context)_ 
 ## _redistribute_bins (bins, number_of_bins)_ 
