@@ -1,4 +1,10 @@
 ## _true (x)_ 
+## _evaluate (predicate, record)_ 
+This evaluation routine for the Filter class.
+ 
+Implements a DNF (Disjunctive Normal Form) interpretter. Predicates in the same list are joined with an AND (_all()_) and predicates in adjacent lists are joined with an OR (_any()_). This allows for non-trivial filters to be written with just _tuples_ and _lists_.
+ 
+The predicates are in _tuples_ in the form (`key`, `op`, `value`) where the `key` is the value looked up from the record, the `op` is the operator and the `value` is a literal. 
 ## _CLASS: Filters (filters)_ 
 A class to supporting filtering data.
  
@@ -14,17 +20,6 @@ filters = Filters([('name', '==', 'john')])
 filters = Filters([('name', '!=', 'john'),('name', '!=', 'tom')])
 ~~~
  
-## _test_record (record)_ 
-Tests a value against the filters
- 
-### Parameters 
- 
-- **record**   -  dictionary   
-The record to test
- 
-### Returns 
- 
-- **boolean**   
 ## _filter_dictset (dictset)_ 
 Tests each entry in a Iterable against the filters
  
