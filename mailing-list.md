@@ -1,12 +1,20 @@
+<!-- Begin Mailchimp Signup Form -->
+<div id="mc_embed_signup">
+<form action="https://joocer.us1.list-manage.com/subscribe/post?u=ab246297cc15cd834dcb5d6a6&amp;id=bfc17057d8" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
+    <div id="mc_embed_signup_scroll">
+	<h2>Subscribe</h2>
+<div class="mc-field-group">
+	<label for="mce-EMAIL">Email Address </label>
+	<input type="email" value="" name="EMAIL" class="required email" id="mce-EMAIL">
+</div>
+	<div id="mce-responses" class="clear">
+		<div class="response" id="mce-error-response" style="display:none"></div>
+		<div class="response" id="mce-success-response" style="display:none"></div>
+	</div>    <!-- real people should not fill this in and expect good things - do not remove this or risk form bot signups-->
+    <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_ab246297cc15cd834dcb5d6a6_bfc17057d8" tabindex="-1" value=""></div>
+    <div class="clear"><input type="submit" value="Subscribe" name="subscribe" id="mc-embedded-subscribe" class="button"></div>
+    </div>
+</form>
+</div>
 
-| term | definition |
-| ---- | ---------- |
-| **blob** | A ‘file’ containing records |
-| **dataset** | A handle for referencing data |
-| **datastore** |   |
-| **frame** | A container for the data of a specific batch execution |
-| **job** | The goal or outcome or a set of tasks |
-| **partition** | A grouping of data by date |
-| **run (_noun_)** | An  instantiation of a set of tasks to perform a job |
-| **task** | A step, or set of steps, in a defined process |
-| **work (_noun_)** | Effort to be expended - the execution of a task |
+<!--End mc_embed_signup-->
