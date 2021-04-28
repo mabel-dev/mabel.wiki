@@ -1,3 +1,5 @@
+## _CLASS: DecoratorOperator (func)_ 
+## _execute (data, context)_ 
 ## _operatify (func)_ 
 
 

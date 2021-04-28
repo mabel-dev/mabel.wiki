@@ -1,4 +1,4 @@
-## _CLASS: StreamToMinIoOperator ()_ 
+## _CLASS: MinIoStreamWriterOperator ()_ 
 Streaming Write Operator for MinIo.
  
 Uses StreamWriter for logic and MinIoWriter for IO 

@@ -12,7 +12,7 @@ Calculate the size of the bitarray
 - **number_of_elements**   -  integer   
 The number of items expected to be stored in filter 
 - **fp_rate**   -  float (optional)   
-False Positive rate (0 to 1), default 0.95
+False Positive rate (0 to 1), default 0.05
  
 ### Returns 
  

@@ -1,4 +1,4 @@
-## _CLASS: GoogleStorageBatchWriter ()_ 
+## _CLASS: GoogleStorageBatchWriterOperator ()_ 
 
 
 _this file has been automatically generated_

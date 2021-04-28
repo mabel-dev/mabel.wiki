@@ -6,6 +6,7 @@ The Sanitizer can only sanitize dictionaries, it doesn't sanitize strings, which
 Based On: https://github.com/joocer/cronicl/blob/main/cronicl/utils/sanitizer.py 
 ## _format (record)_ 
 ## _color_code (record)_ 
+## _colorize (record)_ 
 ## _hash_it (value_to_hash)_ 
 ## _sanitize_record (record)_ 
 
