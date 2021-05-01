@@ -22,22 +22,22 @@ platforms.
 
 ## How do I Write an Operator?
 
-There are two ways to write an Operator, using the `@operatify` decorator, or
+There are two ways to write an Operator, using the `@operator` decorator, or
 by writing a class which inherits from the `BaseOperator` class.
 
-The `@operatify` decorator has a number of constraints that limit it's options
+The `@operator` decorator has a number of constraints that limit it's options
 for usage. The decorated function should accept one value and return one value.
 
 ~~~python
-@operatify
+@operator
 def hash_value(value):
     return hash(value)
 ~~~
 
 Using the `BaseOperator` gives more options for customizations. As well as the
-the payload processing function (the same as the `@operatify` decorator) - the
+the payload processing function (the same as the `@operator` decorator) - the
 `__init__`, `finalize` and `read_sensors` methods can be overridden. The 
-`execute` method must be overriden, and unlike the `@operatify` decorator, the
+`execute` method must be overriden, and unlike the `@operator` decorator, the
 `execute` method accepts two values, the data to be processed and a dictionary
 containing contextual data. The return should be one of:
 
