@@ -27,3 +27,39 @@ All reads are filtered by date
 
 ### Filtering By Attribute
 
+Attribute filters are written using lists of tuples. Each tuple has format: 
+(`key`, `op`, `value`). When run the filter will extract the `key` field
+from the dictionary and compare to the `value` using the operator `op`. 
+
+The supported `op` values are: `=` or `==`, `!=`, `<`, `>`, `<=`, `>=`, `in`,
+`!in` (not in) and `like`.
+
+If the `op` is `in` or `!in`, the `value` must be a collection such as a
+_list_, a _set_ or a _tuple_. `like` performs similar to the SQL operator; `%`
+is a multi-character wildcard and `_` is a single character wildcard.
+
+Lists of filters are ANDed together, lists of lists are ORed together:
+
+~~~python
+('name', '==', 'jupiter')
+[('name', '==', 'jupiter')]
+~~~
+Both these variations return records where the `name` field is `jupiter`.
+
+These are both single condition filters.
+
+~~~python
+[('name', '==', 'jupiter'), ('size', '>', '1000000')]
+~~~
+Returns records where the `name` field is `jupiter` _AND_ the `size` field is 
+greater than 1 million.
+
+This is a list of conditions which are ANDed together.
+
+~~~python
+[[('name', '==', 'jupiter')], [('name', '==', 'saturn')]]
+~~~
+Returns records where the `name` field is `jupiter` _OR_ the `name` field is
+`saturn`
+
+This is a list of list of conditions which are ORed together.
