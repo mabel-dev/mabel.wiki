@@ -3,8 +3,10 @@
 ## What is a Flow?
 
 A flow is a set of instructions which describe how to process data. Flows
-describe a pipeline of steps that will becalled, in turn, to perform activities
-on data.
+describe a pipeline of steps that will be called, in turn, to perform
+activities on data.
+
+Flows are Directed Acyclic Graphs (DAG).
 
 ## What is an Operator?
 
@@ -63,10 +65,15 @@ There are some rules that flows must follow:
 - Flows must have more than one step
 - Flows must by 'acyclic', that is flow cannot have any loops
 - Flows must have a single entry point
+- All steps must be connected into a single flow
 
 Using the `>` instruction to build your flow will ensure the last three rules
 are met however, you must ensure the `EndOperator` is added to the end of the
 flow.
+
+The basis of these rules is that Flows are DAGs, and therefore must be
+Directed (entry and exit points), Acyclic (no loops) and a Graph (all steps
+connected).
 
 ## How do I Run a Flow?
 
@@ -120,3 +127,6 @@ made when creating `flow_runner` to ensure the flow is valid.
 
 **! Regardless of how a flow is built, converging flow paths may result in
 undesirable and unpredictable behavior.** 
+
+The recommended solution for merging flow paths is to create two separate 
+flows and coordinate their execution.
