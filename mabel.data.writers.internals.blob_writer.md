@@ -1,3 +1,5 @@
+## _safe_field_name (field_name)_ 
+strip all the non-alphanums from a field name 
 ## _CLASS: BlobWriter ()_ 
 ## _append (record)_ 
 ## _commit ()_ 

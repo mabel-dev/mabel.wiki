@@ -1,9 +1,5 @@
 ## _CLASS: DiskReader ()_ 
-File System Reader
- 
-### Parameters 
- 
-- **extension**   -  string (optional)   
+File System Reader 
 ## _get_blobs_at_path (path)_ 
 ## _get_blob_stream (blob_name)_ 
 

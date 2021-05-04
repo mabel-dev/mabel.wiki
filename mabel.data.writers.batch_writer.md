@@ -15,8 +15,12 @@ A date, a string representation of a date to use for creating the dataset. The d
 The maximum size of blobs, the default is 64Mb 
 - **inner_writer**   -  BaseWriter (optional)   
 The component used to commit data, the default writer is the NullWriter 
-- **frame_id**   -  string (optional)   raw_path: boolean (optional) 
-Don't add any date
+- **frame_id**   -  string (optional)  
+ 
+raw_path: boolean (optional) 
+Don't automatically add any date parts to dataset names 
+- **indexes**   -  collection (optional)   
+Index on these columns, the default is to not index
  
 ### Note 
  

@@ -1,6 +1,6 @@
 ## _CLASS: SqlOperator (operator, left_operand, right_operand)_ 
 ## _CLASS: SqlReader (sql_statement)_ 
-THIS IS EXPERIMENTAL
+THIS IS ALPHA - interface and features subject to change
  
 Use basic SQL queries to filter Reader.
  

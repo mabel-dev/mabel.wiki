@@ -20,7 +20,7 @@ The path to the data
 - **where**   -  callable (optional)   
 **TO BE DEPRECATED** A method (function or lambda expression) to filter the returned records, where the function returns True the record is returned, False the record is skipped. The default is all records 
 - **filters**   -  List of tuples (optional)   
-**EXPERIMENTAL** Rows which do not match the filter predicate will be removed from scanned data. Default is no filtering. Each tuple has format: (`key`, `op`, `value`) and compares the key with the value. The supported op are: `=` or `==`, `!=`, `<`, `>`, `<=`, `>=`, `in`, `!in` (not in) and `like`. If the `op` is `in` or `!in`, the `value` must be a collection such as a _list_, a _set_ or a _tuple_. `like` performs similar to the SQL operator `%` is a multicharacter wildcard and `_` is a single character wildcard. 
+Rows which do not match the filter predicate will be removed from scanned data. Default is no filtering. Each tuple has format: (`key`, `op`, `value`) and compares the key with the value. The supported op are: `=` or `==`, `!=`, `<`, `>`, `<=`, `>=`, `in`, `!in` (not in) and `like`. If the `op` is `in` or `!in`, the `value` must be a collection such as a _list_, a _set_ or a _tuple_. `like` performs similar to the SQL operator `%` is a multicharacter wildcard and `_` is a single character wildcard. 
 - **inner_reader**   -  BaseReader (optional)   
 The reader class to perform the data access Operators, the default is GoogleCloudStorageReader 
 - **row_format**   -  string (optional)   
@@ -33,8 +33,8 @@ The end date of the range to read over - if used with _date_range_, this value w
 Use multiple threads to read data files, the default is to not use additional threads, the maximum number of threads is 8 
 - **step_back_days**   -  integer (optional)   
 The number of days to look back if data for the current date is not available. 
-- **fork_processes**   -  boolean (experimental)   
-**EXPERIMENTAL** Create parallel processes to read data files
+- **fork_processes**   -  boolean (alpha)   
+**ALPHA** Create parallel processes to read data files
  
 ### Yields 
  
