@@ -1,4 +1,4 @@
-## _CLASS: BaseInnerWriter (dataset)_ 
+## _CLASS: BaseInnerWriter ()_ 
 ## _commit (byte_data, override_blob_name)_ 
 
 

@@ -1,4 +1,4 @@
-## _CLASS: SanitizingLogFormatter (orig_formatter)_ 
+## _CLASS: LogFormatter (orig_formatter)_ 
 Remove sensitive data from records before saving to external logs. Note that the value is hashed using (SHA256) and only the first 8 characters of the hex-encoded hash are presented. This information allows values to be traced without disclosing the actual value.
  
 The Sanitizer can only sanitize dictionaries, it doesn't sanitize strings, which could contain sensitive information We use the message id as a salt to further protect sensitive information.

@@ -1,3 +1,11 @@
+## _zstd_reader (stream, rows, all_rows)_ 
+Read zstandard compressed files 
+## _lzma_reader (stream, rows, all_rows)_ 
+Read LZMA compressed files 
+## _parquet_reader (stream, rows, all_rows)_ 
+Read parquet formatted files 
+## _text_reader (stream, rows, all_rows)_ 
+Default reader, assumes text format 
 ## _CLASS: BaseInnerReader ()_ 
 ## _step_back_a_day ()_ 
 Steps back a day so data can be read from a previous day 
