@@ -11,8 +11,6 @@ Schema used to test records for conformity, default is no schema and therefore n
 - jsonl: raw json lines - lzma: lzma compressed json lines - zstd: zstandard compressed json lines (default) - parquet: Apache Parquet 
 - **idle_timeout_seconds**   -  integer (optional)   
 The number of seconds to wait before evicting writers from the pool for inactivity, default is 30 seconds 
-- **date**   -  date or string (optional)   
-A date, a string representation of a date to use for creating the dataset. The default is today's date 
 - **writer_pool_capacity**   -  integer (optional)   
 The number of writers to leave in the writers pool before writers are evicted for over capacity, default is 5 
 - **blob_size**   -  integer (optional)   
