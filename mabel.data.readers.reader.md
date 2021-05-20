@@ -36,7 +36,9 @@ The number of days to look back if data for the current date is not available.
 - **fork_processes**   -  boolean (alpha)   
 **ALPHA** Create parallel processes to read data files 
 - **as_at**   -  datetime (alpha)   
-**ALPHA** Time travel
+**ALPHA** Time travel 
+- **cursor**   -  dictionary (alpha)   
+**ALPHA** Resume read
  
 ### Yields 
  
