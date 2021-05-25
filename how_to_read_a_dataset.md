@@ -5,7 +5,7 @@
 A Dataset is a set of records, these fall into three broad categories:
 
 - **Static Data** Data that doesn't change and is always the same - this is
-  generally reference data, like coversion rates between units. 
+  generally reference data, like conversion rates between units. 
 - **Batch Data** Data that you're able to get a complete copy of, but the copy
   may only be true for a period of time, like an employee list; you can get a
   complete list of employees but there's joiners and leavers so the list may
