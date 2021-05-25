@@ -32,7 +32,7 @@ Attribute filters are written using lists of tuples. Each tuple has format:
 from the dictionary and compare to the `value` using the operator `op`. 
 
 The supported `op` values are: `=` or `==`, `!=`, `<`, `>`, `<=`, `>=`, `in`,
-`!in` (not in) and `like`.
+`!in` (not in), 'contains', '!contains' (doesn't contain) and `like`.
 
 If the `op` is `in` or `!in`, the `value` must be a collection such as a
 _list_, a _set_ or a _tuple_. `like` performs similar to the SQL operator; `%`
