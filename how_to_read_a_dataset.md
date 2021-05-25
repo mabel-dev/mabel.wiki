@@ -1,5 +1,8 @@
 # How to: Read a Dataset
 
+For information on how to call the reader see the 
+[reader documentation](https://github.com/mabel-dev/mabel/wiki/mabel.data.readers.reader).
+
 ## What is a Dataset?
 
 A Dataset is a set of records, these fall into three broad categories:
@@ -8,7 +11,7 @@ A Dataset is a set of records, these fall into three broad categories:
   generally reference data, like conversion rates between units. 
 - **Batch Data** Data that you're able to get a complete copy of, but the copy
   may only be true for a period of time, like an employee list; you can get a
-  complete list of employees but there's joiners and leavers so the list may
+  complete list of employees but there are joiners and leavers so the list may
   change daily.
 - **Stream Data** Data that doesn't end, it's just a constant feed of new
   information, like readings from a thermometer; you just append any new
