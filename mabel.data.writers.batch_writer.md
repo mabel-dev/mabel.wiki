@@ -8,7 +8,7 @@ The name of the dataset - this is used to map to a path
 - **schema**   -  mabel.validator.Schema (optional)   
 Schema used to test records for conformity, default is no schema and therefore no validation 
 - **format**   -  string (optional)   
-- jsonl: raw json lines - lzma: lzma compressed json lines - zstd: zstandard compressed json lines (default) - parquet: Apache Parquet 
+- text: raw text lines - jsonl: raw json lines - lzma: lzma compressed json lines - zstd: zstandard compressed json lines (default) - parquet: Apache Parquet 
 - **date**   -  date or string (optional)   
 A date, a string representation of a date to use for creating the dataset. The default is today's date 
 - **blob_size**   -  integer (optional)   
@@ -19,13 +19,16 @@ The component used to commit data, the default writer is the NullWriter
  
 raw_path: boolean (optional) 
 Don't automatically add any date parts to dataset names 
-- **indexes**   -  collection (optional)   
+- **index_on**   -  collection (optional)   
 Index on these columns, the default is to not index
  
 ### Note 
  
 - **Different inner_writers may take or require additional parameters.**   
+## _finalize ()_ 
 ## _create_frame_id ()_ 
 
 
 _this file has been automatically generated_
+
+This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.

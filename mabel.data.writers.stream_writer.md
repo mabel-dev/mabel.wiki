@@ -33,8 +33,11 @@ The record to append to the Writer
  
 - **integer**   
 The number of records in the current blob 
+## _finalize ()_ 
 ## _pool_attendant ()_ 
 Writer Pool Management 
 
 
 _this file has been automatically generated_
+
+This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.

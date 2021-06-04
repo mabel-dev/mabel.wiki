@@ -34,8 +34,9 @@ The maximum number of record to show in the table, defaults to 5
 - **string (ASCII table)**   
 ## _draw_histogram_bins (bins)_ 
 Draws a pre-binned set off histogram data 
-## _histogram (values, number_of_bins)_
-  
+## _histogram (values, number_of_bins)_ 
 
 
 _this file has been automatically generated_
+
+This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.

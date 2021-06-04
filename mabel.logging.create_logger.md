@@ -4,3 +4,5 @@ Use Python's native logging - we created a named logger so we can make sure only
 
 
 _this file has been automatically generated_
+
+This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.

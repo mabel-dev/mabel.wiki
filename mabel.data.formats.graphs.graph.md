@@ -70,6 +70,17 @@ The node to get the outgoing edges for
 ### Returns 
  
 - **Set of Tuples (Source, Target, Relationship)**   
+## _ingoing_edges (target)_ 
+Get the list of edges which can traverse to a given node.
+ 
+### Parameters 
+ 
+- **target**   -  string   
+The node to get the incoming edges for
+ 
+### Returns 
+ 
+- **Set of Tuples (Source, Target, Relationship)**   
 ## _copy ()_ 
 ## _to_networkx ()_ 
 Convert a Diablo graph to a NetworkX graph 
@@ -78,3 +89,5 @@ Summarize a Graph by reducing to only the node_types and relationships
 
 
 _this file has been automatically generated_
+
+This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.

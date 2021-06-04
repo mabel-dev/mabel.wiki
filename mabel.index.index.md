@@ -30,3 +30,5 @@ Search the index for a value. Returns a list of row numbers, if the value is not
 
 
 _this file has been automatically generated_
+
+This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.

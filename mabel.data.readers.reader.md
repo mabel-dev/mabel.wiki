@@ -37,8 +37,8 @@ The number of days to look back if data for the current date is not available.
 **ALPHA** Create parallel processes to read data files 
 - **as_at**   -  datetime (alpha)   
 **ALPHA** Time travel 
-- **cursor**   -  dictionary (alpha)   
-**ALPHA** Resume read
+- **cursor**   -  dictionary (or string)   
+Resume read from a given point (assumes other parameters are the same). If a JSON string is provided, it will converted to a dictionary.
  
 ### Yields 
  
@@ -69,3 +69,5 @@ Load the contents of the _Reader_ to a _Pandas_ DataFrame.
 
 
 _this file has been automatically generated_
+
+This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.

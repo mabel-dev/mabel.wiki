@@ -23,7 +23,7 @@ def process_file(filepath, title):
     with open(filepath, encoding='utf8') as fd:
         file_contents = fd.read()
 
-    if '#nodoc' in file_contents:
+    if '# nodoc' in file_contents:
         return
 
     module = ast.parse(file_contents)
@@ -68,4 +68,5 @@ for module in file_list:
     save = 'mabel.' + save + '.md'
     if doc is not None:
         doc += '\n\n_this file has been automatically generated_'
+        doc += '\n\nThis document is not the **truth**, if in doubt the code will tell you unambiguously what it does.'
         open(save, 'w').write(doc)

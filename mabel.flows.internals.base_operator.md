@@ -46,10 +46,12 @@ Format data about the transformation, this can be overridden but it should inclu
 ## _version ()_ 
 DO NOT OVERRIDE THIS METHOD.
  
-The version of the Operator code, this is intended to facilitate reproducability and auditability of the pipeline. The version is the last 12 characters of the hash of the source code of the 'execute' method. This removes the need for the developer to remember to increment a version variable.
+The version of the Operator code, this is intended to facilitate reproducability and auditability of the pipeline. The version is the last 8 characters of the hash of the source code of the 'execute' method. This removes the need for the developer to remember to increment a version variable.
  
 Hashing isn't security sensitive here, it's to identify changes rather than protect information. 
 ## _error_writer (record)_ 
 
 
 _this file has been automatically generated_
+
+This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.
