@@ -67,6 +67,5 @@ for module in file_list:
     doc = process_file(module, 'mabel.' + save)
     save = 'mabel.' + save + '.md'
     if doc is not None:
-        doc += '\n\n_this file has been automatically generated_'
-        doc += '\n\nThis document is not the **truth**, if in doubt the code will tell you unambiguously what it does.'
+        doc += '\n\n***\n\nThis file has been automatically generated, it is not the **truth**.\nIf in doubt the code will tell you unambiguously what it does.'
         open(save, 'w').write(doc)

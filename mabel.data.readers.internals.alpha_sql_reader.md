@@ -13,6 +13,7 @@ Use basic SQL queries to filter Reader.
 - **`select` is taken from SQL SELECT**   `dataset` is taken from SQL FROM `where` is taken from SQL WHERE 
 
 
-_this file has been automatically generated_
+***
 
-This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.
+This file has been automatically generated, it is not the **truth**.
+If in doubt the code will tell you unambiguously what it does.

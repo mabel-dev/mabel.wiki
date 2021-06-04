@@ -29,6 +29,7 @@ Index on these columns, the default is to not index
 ## _create_frame_id ()_ 
 
 
-_this file has been automatically generated_
+***
 
-This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.
+This file has been automatically generated, it is not the **truth**.
+If in doubt the code will tell you unambiguously what it does.

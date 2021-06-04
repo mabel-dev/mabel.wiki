@@ -29,6 +29,7 @@ Search the index for a value. Returns a list of row numbers, if the value is not
 ## _build ()_ 
 
 
-_this file has been automatically generated_
+***
 
-This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.
+This file has been automatically generated, it is not the **truth**.
+If in doubt the code will tell you unambiguously what it does.

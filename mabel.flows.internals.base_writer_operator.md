@@ -4,6 +4,7 @@ Writers should extend this class
 ## _finalize (context)_ 
 
 
-_this file has been automatically generated_
+***
 
-This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.
+This file has been automatically generated, it is not the **truth**.
+If in doubt the code will tell you unambiguously what it does.

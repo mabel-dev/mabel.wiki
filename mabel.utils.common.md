@@ -4,6 +4,7 @@ An interator over a range of dates
 Build Context takes an arbitrary dictionary and merges with a dictionary which reflects configuration read from a json file. 
 
 
-_this file has been automatically generated_
+***
 
-This document is not the **truth**, if in doubt the code will tell you unambiguously what it does.
+This file has been automatically generated, it is not the **truth**.
+If in doubt the code will tell you unambiguously what it does.
