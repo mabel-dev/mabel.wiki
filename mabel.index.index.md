@@ -1,5 +1,3 @@
-## _safe_field_name (field_name)_ 
-strip all the non-alphanums from a field name 
 ## _CLASS: IndexEntry (value, location, count)_ 
 ## _to_bin ()_ 
 Convert a model to _bytes_ 

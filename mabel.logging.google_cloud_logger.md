@@ -1,7 +1,5 @@
 ## _extract_caller ()_ 
 ## _CLASS: GoogleLogger ()_ 
-## _safe_field_name (field_name)_ 
-strip all the non-alphanums from a field name 
 ## _supported ()_ 
 ## _write_event (message, system, severity)_ 
 ## _create_logger (level)_ 

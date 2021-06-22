@@ -5,7 +5,7 @@ Append a new record to the Writer
  
 ### Parameters 
  
-- **record**   -  dictionary   
+- **record**   -  dictionary or pydantic.BaseModel   
 The record to append to the Writer
  
 ### Returns 

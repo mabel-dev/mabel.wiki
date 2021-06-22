@@ -38,7 +38,9 @@ The number of days to look back if data for the current date is not available.
 - **as_at**   -  datetime (alpha)   
 **ALPHA** Time travel 
 - **cursor**   -  dictionary (or string)   
-Resume read from a given point (assumes other parameters are the same). If a JSON string is provided, it will converted to a dictionary.
+Resume read from a given point (assumes other parameters are the same). If a JSON string is provided, it will converted to a dictionary. 
+- **cache_indexes**   -  boolean   
+Cache indexes to speed up secondary access, default is False (do not use cache)
  
 ### Yields 
  

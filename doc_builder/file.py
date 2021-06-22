@@ -60,7 +60,7 @@ file_list = get_files('../mabel/mabel/**')
 for module in file_list:
     print('module:', module)
     save = module
-    save = remove_prefix(save, '../mabel/mabel\\')
+    save = remove_prefix(save, '../mabel/mabel/')
     save = remove_suffix(save, '.py')
     save = save.replace('/', '.')
     save = save.replace('\\', '.')

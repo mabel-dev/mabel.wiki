@@ -1,29 +1,39 @@
-## _CLASS: Groups (dictset, column)_ 
-## _count (group)_ 
-Count the number of items in groups
+## _CLASS: Groups (dictset, column, dedupe)_ 
+Group By functionality for Iterables of Dictionaries 
+### Parameters 
  
+- **dictset**   -  Iterable of dictionaries   
+The dataset to perform the Group By on 
+- **column**   -  string   
+The name of the field to group by 
+- **dedupe**   -  bool   
+Remove duplicate values from the groups 
+### Returns 
+ 
+- **Groups**   
+### Warning 
+ 
+- **The 'Groups' object holds the entire dataset in memory so is unsuitable**   for large datasets. 
+## _count (group)_ 
+Count the number of items in groups 
 ### Parameters 
  
 - **group**   -  string (optional)   
-If provided, return the count of just this group
- 
+If provided, return the count of just this group 
 ### Returns 
  
 - **if a group is provided, return an integer**   if no group is provided, return a dictionary 
 ## _aggregate (column, method)_ 
-Applies an aggregation function by group.
- 
+Applies an aggregation function by group. 
 ### Parameters 
  
 - **column**   -  string   
 The name of the field to aggregate on 
 - **method**   -  callable   
-The function to aggregate with
- 
+The function to aggregate with 
 ### Returns 
  
-- **dictionary**  
- 
+- **dictionary**   
 ### Examples 
  
 ~~~python
@@ -32,16 +42,15 @@ means = grouped.aggregate('age', maths.mean)
 ~~~
  
 ## _apply (method)_ 
-Apply a function to all groups
- 
+Apply a function to all groups 
 ### Parameters 
  
 - **method**   -  callable   
-The function to apply to the groups
- 
+The function to apply to the groups 
 ### Returns 
  
 - **dictionary**   
+## _CLASS: SubGroup (values)_ 
 
 
 ***

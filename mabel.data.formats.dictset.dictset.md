@@ -180,7 +180,7 @@ The name of the column to extract the values of
 ### Returns 
  
 - **list**   
-## _group_by (dictset, column)_ 
+## _group_by (dictset, column, dedupe)_ 
 Create a Groups object
  
 ### Parameters 

@@ -1,4 +1,3 @@
-## _processed_reader (items_to_read, reader, parser, where)_ 
 
 
 ***
