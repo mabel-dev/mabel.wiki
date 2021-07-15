@@ -21,16 +21,17 @@ A Dataset is a set of records, these fall into three broad categories:
 
 ## How Do I Filter?
 
-There are two main ways to filter data on read; filtering by date and filtering
+There are two main ways to filter data on reading; filtering by date and filtering
 by attributes.
 
 ### Filtering By Date
 
-All reads are filtered by date
+All reads are filtered by date unless the reader is created with the parameter
+`raw_path` set to `True`
 
 ### Filtering By Attribute
 
-Attribute filters are written using lists of tuples. Each tuple has format: 
+Attribute filters are written using lists of tuples. Each tuple has the format: 
 (`key`, `op`, `value`). When run the filter will extract the `key` field
 from the dictionary and compare to the `value` using the operator `op`. 
 
@@ -49,7 +50,7 @@ Lists of filters are ANDed together, lists of lists are ORed together:
 ~~~
 Both these variations return records where the `name` field is `jupiter`.
 
-These are both single condition filters.
+These are both single-condition filters.
 
 ~~~python
 [('name', '==', 'jupiter'), ('size', '>', '1000000')]
@@ -57,7 +58,7 @@ These are both single condition filters.
 Returns records where the `name` field is `jupiter` _AND_ the `size` field is 
 greater than 1 million.
 
-This is a list of conditions which are ANDed together.
+This is a list of conditions that are ANDed together.
 
 ~~~python
 [[('name', '==', 'jupiter')], [('name', '==', 'saturn')]]
@@ -65,4 +66,4 @@ This is a list of conditions which are ANDed together.
 Returns records where the `name` field is `jupiter` _OR_ the `name` field is
 `saturn`
 
-This is a list of list of conditions which are ORed together.
+This is a list of conditions that are ORed together.
