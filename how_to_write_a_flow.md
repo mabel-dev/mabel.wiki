@@ -52,11 +52,11 @@ containing contextual data. The return should be one of:
 A flow is built by linking Operators, the order of the Operators describes the
 journey data will take through the pipeline.
 
-There are two ways to build flows, the easiest is to use the shorthand `>` 
+There are two ways to build flows, the easiest is to use the shorthand `>>` 
 instruction to link Operators together.
 
 ~~~
-OperatorOne() > OperatorTwo() > EndOperator()
+OperatorOne() >> OperatorTwo() >> EndOperator()
 ~~~
 
 There are some rules that flows must follow:
@@ -64,15 +64,14 @@ There are some rules that flows must follow:
 - All flows paths must end with an `EndOperator`
 - Flows must have more than one step
 - Flows must by 'acyclic', that is flow cannot have any loops
-- Flows must have a single entry point
 - All steps must be connected into a single flow
 
-Using the `>` instruction to build your flow will ensure the last three rules
+Using the `>>` instruction to build your flow will ensure the last three rules
 are met however, you must ensure the `EndOperator` is added to the end of the
 flow.
 
 The basis of these rules is that Flows are DAGs, and therefore must be
-Directed (entry and exit points), Acyclic (no loops) and a Graph (all steps
+Directed (entry and exit points), Acyclic (no loops), and a Graph (all steps
 connected).
 
 ## How do I Run a Flow?
@@ -81,7 +80,7 @@ Flows are run using a `flow_runner`, these are created using the `with`
 statement:
 
 ~~~python
-flow = StepOne() > EndOperator()
+flow = StepOne() >> EndOperator()
 with flow as runner:
     runner(data, context)
 ~~~
@@ -94,11 +93,20 @@ the `runner` with data and a context runs the flow for that data.
 ### Flow Branching
 
 Flows can branch so that at a point in the flow the data will follow
-multiple paths. The `>` instruction can direct data into a list of operators
+multiple paths. The `>>` instruction can direct data into a list of operators
 like this:
 
 ~~~
 OperatorOne() > [BranchOne() > EndOperator(), BranchTwo() > EndOperator()]
+~~~
+
+This creates a flow that looks like this:
+~~~
+OperatorOne()
+  |--- BranchOne()
+  |     \--- EndOperator()
+  \--- BranchTwo()
+        \--- EndOperator()
 ~~~
 
 In this example, `OperatorOne` is called, the data is then passed to
@@ -109,24 +117,18 @@ paths must conclude with an `EndOperator`)
 
 ### Building Flows Manually
 
-The `>` instruction suits most situations and helps to ensure flows are built
-correctly, but if required flows can be created, or ammended, manually.
+The `>>` instruction suits most situations and helps to ensure flows are built
+correctly, but if required flows can be created, or amended, manually.
 
 Three functions exist in [mabel.flows.Flow](mabel.flows.flow) to create or
 update flows - there are no functions available to edit or remove existing
 Operators or Links.
 
-* `add_operator(name, operator)` adds an operator of type operator, and calls
-it name to a flow.
+* `add_operator(name, operator)` adds an operator of type `operator`, and calls
+it `name` in the flow.
 * `link_operators(source_operator, target_operator)`  creates a link between
 two operators.
 * `merge(assimilatee)` adds the operators and links from one flow to another.
 
 Manually creating or updating may result in invalid flows, some efforts are 
 made when creating `flow_runner` to ensure the flow is valid.
-
-**! Regardless of how a flow is built, converging flow paths may result in
-undesirable and unpredictable behavior.** 
-
-The recommended solution for merging flow paths is to create two separate 
-flows and coordinate their execution.
