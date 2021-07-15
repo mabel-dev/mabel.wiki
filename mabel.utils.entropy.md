@@ -1,4 +1,5 @@
-## _random_string (length, characters)_ 
+## _random_string (length, encoder)_ 
+Generate a random string, this is done by creating an array of random bytes and then base64 encoding them. This gives a higher density of entropy than selecting random character. 
 ## _random_int ()_ 
 Select a random integer (64bit) 
 ## _random_range (min, max)_ 

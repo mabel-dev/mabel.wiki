@@ -32,7 +32,9 @@ The end date of the range to read over - if used with _date_range_, this value w
 - **thread_count**   -  integer (optional)   
 **BETA** Use multiple threads to read data files, the default is to not use additional threads, the maximum number of threads is 8 
 - **step_back_days**   -  integer (optional)   
-The number of days to look back if data for the current date is not available. 
+**TO BE DEPRICATED** The number of days to look back if data for the current date is not available. (use freshness_limit instead) 
+- **freshness_limit**   -  string (optional)   
+a time delta string (e.g. 6h30m = 6hours and 30 minutes) which incidates the maximum age of a dataset before it is no longer considered fresh. Where the 'time' of a dataset cannot be determined, it will be treated as midnight (00:00) for the date. 
 - **fork_processes**   -  boolean (alpha)   
 **ALPHA** Create parallel processes to read data files 
 - **as_at**   -  datetime (alpha)   
