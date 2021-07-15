@@ -9,9 +9,9 @@ path/to/dataset                 <-- this is the value in the dataset params
                 /as_at_<id>     <-- datasets can't be deleted, if you have a
                                     correction, you create the dataset again,
                                     each run puts the data into a timestamped
-                                    frame. Usually you read from the latest
+                                    frame. Usually, you read from the latest
                                     frame when you read the dataset
-                    /blob       <-- the data is split into 32Mb blobs,
+                    /blob       <-- the data is split into 64Mb blobs,
                                     these help keep memory requirements low
                                     and help to avoid small file problems
 ~~~
