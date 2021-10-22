@@ -11,9 +11,10 @@ How do I update documentation? - Documentation is submitted to the `main` branch
 
 ## Outline Design:
 
-- Documentation is plain text (markdown) with extensions such as Graphviz.
-- A **docs/** folder is added to each repository - a HOME.md template is provided in empty folders to give Engineers a starting point.
-- If **Docward** finds a **docs/** folder, it reads any .md files in this folder
+- Documentation is plain text (markdown) with extensions such as Graphviz
+- A **docs/** folder is added to each repository - a HOME.md template is provided in empty folders to give Engineers a starting point
+- If **Docward** finds a **docs/** folder, it reads well-known .md files in this folder (e.g. quickstart.md, design.md)
+- **Docward** looks for docstrings in code and creates an automatic spec
 
 ## Quality Indicators
 
