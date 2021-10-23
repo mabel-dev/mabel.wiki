@@ -3,7 +3,7 @@
 - Documentation as Code (it's version managed and controlled, there is a 'live' version) 
 - It should be obvious what the Engineer should do next, but require them to do very little that they wouldn't normally be doing.
 
-## Use Cases:
+## User Stories:
 
 - Where do I read the documentation? - Documentation is made centrally available on a (read-only) Wiki or custom site.
 - Where do I write the documentation? - Documentation lives in the code (as docstrings) and in .md files in a docs folder.
