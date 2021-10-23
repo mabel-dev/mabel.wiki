@@ -16,6 +16,19 @@
 - Either triggered by the PR or on a schedule, **Docward** looks for docstrings in code and creates an automatic document file.
 - If **Docward** finds a **docs/** folder, it reads well-known .md files in this folder (e.g. quickstart.md, design.md) and includes these alongside the documentation extracted from the code.
 - Documentation is written in plain text (markdown/docstrings) with extensions for diagrams using something like [mermaid](https://mermaid-js.github.io/mermaid/#/) - **Docward** convers these .md files to HTML and creates a static site (with a search - something like [lunr](https://lunrjs.com/))
+- Documentation is published on a static site with a site map something like:
+
+~~~graphml
+  ├── index.html
+  ├── <repository_name>/
+  │     ├── index.html
+  │     ├── code.html
+  │     └── design.html
+  ├── <respository_name>/
+  │     ├── index.html
+  │     └── code.html
+  etc
+~~~
 
 ## Quality Indicators
 
