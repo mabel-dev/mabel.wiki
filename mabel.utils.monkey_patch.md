@@ -1,5 +1,6 @@
-## _CLASS: LruIndex (size)_ 
-## _test (item)_ 
+## _reveal_dict (proxy)_ 
+## _get_class_dict (cls)_ 
+## _patch (cls, attr, value)_ 
 
 
 ***

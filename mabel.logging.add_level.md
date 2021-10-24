@@ -1,3 +1,4 @@
+## _report_suppressions (message)_ 
 ## _add_logging_level (level_name, level_num, method_name)_ 
 Comprehensively adds a new logging level to the `logging` module and the currently configured logging class.
  

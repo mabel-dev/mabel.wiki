@@ -1,4 +1,4 @@
-## _CLASS: Reader ()_ 
+## _Reader ()_ 
 Reads records from a data store, opinionated toward Google Cloud Storage but a filesystem reader is available to assist with local development.
  
 The Reader will iterate over a set of files and return them to the caller as a single stream of records. The files can be read from a single folder or can be matched over a set of date/time formatted folder names. This is useful to read over a set of logs. The date range is provided as part of the call; this is essentially a way to partition the data by date/time.
@@ -13,63 +13,38 @@ The reader does not support aggregations, calculations or grouping of data, it i
  
 ### Parameters 
  
-- **select**   -  list of strings (optional)   
-A list of the names of the columns to return from the dataset, the default is all columns 
+- **select**   -  string (optional)   
+A select expression, this is usually a comma separated list of field names although can include predefined functions. Default is "*" which presents all of the fields in the dataset. 
 - **dataset**   -  string   
-The path to the data 
-- **where**   -  callable (optional)   
-**TO BE DEPRECATED** A method (function or lambda expression) to filter the returned records, where the function returns True the record is returned, False the record is skipped. The default is all records 
-- **filters**   -  List of tuples (optional)   
-Rows which do not match the filter predicate will be removed from scanned data. Default is no filtering. Each tuple has format: (`key`, `op`, `value`) and compares the key with the value. The supported op are: `=` or `==`, `!=`,  `<`, `>`, `<=`, `>=`, `in`, `!in` (not in), `contains` and `!contains` (doesn't contain) and `like`. If the `op` is `in` or `!in`, the `value` must be a _list_. `like` performs similar to the SQL operator `%` is a multicharacter wildcard and `_` is a single character wildcard. If a field is indexed, it will be used only for '==' and 'in' and 'contains' operations. 
+The path to the data source (exact syntax differs per inner_reader) 
+- **filters**   -  string or list/tuple (optional)   
+STRING: An expression which when evaluated for each row, if False the row will be removed from the resulant data set, like the WHERE clause of of a SQL statement. LIST/TUPLE: Filter expressed as DNF. 
 - **inner_reader**   -  BaseReader (optional)   
 The reader class to perform the data access Operators, the default is GoogleCloudStorageReader 
-- **row_format**   -  string (optional)   
-Controls how the data is interpretted. 'json' will parse to a dictionary before _select_ or _where_ is applied, 'text' will just return the line that has been read, 'block' will return the content of a file as a record. the default is 'json'. 
 - **start_date**   -  datetime (optional)   
-The starting date of the range to read over - if used with _date_range_, this value will be preferred, default is today 
+The starting date of the range to read over, default is today 
 - **end_date**   -  datetime (optional)   
-The end date of the range to read over - if used with _date_range_, this value will be preferred, default is today 
-- **thread_count**   -  integer (optional)   
-**BETA** Use multiple threads to read data files, the default is to not use additional threads, the maximum number of threads is 8 
-- **step_back_days**   -  integer (optional)   
-**TO BE DEPRICATED** The number of days to look back if data for the current date is not available. (use freshness_limit instead) 
+The end date of the range to read over, default is today 
 - **freshness_limit**   -  string (optional)   
 a time delta string (e.g. 6h30m = 6hours and 30 minutes) which incidates the maximum age of a dataset before it is no longer considered fresh. Where the 'time' of a dataset cannot be determined, it will be treated as midnight (00:00) for the date. 
-- **fork_processes**   -  boolean (alpha)   
-**ALPHA** Create parallel processes to read data files 
-- **as_at**   -  datetime (alpha)   
-**ALPHA** Time travel 
+- **persistence**   -  STORAGE_CLASS (optional)   
+How to cache the results, the default is NO_PERSISTANCE which will almost always return a generator. MEMORY should only be used where the dataset isn't huge and DISK is many times slower than MEMORY. COMPRESSED_MEMORY fits in between, usually faster than DISK but slower than MEMORY. 
 - **cursor**   -  dictionary (or string)   
 Resume read from a given point (assumes other parameters are the same). If a JSON string is provided, it will converted to a dictionary. 
-- **cache_indexes**   -  boolean   
-Cache indexes to speed up secondary access, default is False (do not use cache)
+- **override_format**   -  string (optional)   
+Override the format detection - sometimes users know better. 
+- **multiprocess**   -  boolean (optional)   
+Split the task over multiple CPUs to improve throughput. Note that there are conditions that must be met for the multiprocessor to be safe which may mean even though this is set, data is accessed serially. 
+- **valid_dataset_prefixes**   -  list (optional)   
+Raises an error if the start of the dataset isn't on the list. The intended use is for situations where an external agent can initiate the request (such as the Query application). This allows a whitelist of allowable resources to be defined.
  
-### Yields 
+### Returns 
  
-- **dictionary (string if data format is 'text')**  
+- **DictSet**  
  
 ### Raises 
  
-- **TypeError**   
-Reader _select_ parameter must be a list 
-- **TypeError**   
-Reader _where_ parameter must be Callable or None 
-- **TypeError**   
-Data format unsupported 
-- **InvalidCombinationError**   
-Forking and Threading can not be used at the same time 
-## _read_line ()_ 
-Read the next line from the _Reader_.
- 
-### Returns 
- 
-- **dictionary (or string)**   
-## _to_pandas ()_ 
-Load the contents of the _Reader_ to a _Pandas_ DataFrame.
- 
-### Returns 
- 
-- **Pandas DataFrame**   
+## _CLASS: _LowLevelReader (reader_class, freshness_limit, select, filters, override_format, cursor, multiprocess)_ 
 
 
 ***

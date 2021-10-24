@@ -1,4 +1,4 @@
-## _execute (data, context)_ 
+## _CLASS: Timer (name)_ 
 
 
 ***

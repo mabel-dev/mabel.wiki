@@ -1,4 +1,4 @@
-## _CLASS: SimpleWriter ()_ 
+## _CLASS: Writer ()_ 
 Simple Writer provides a basic writer capability. 
 ## _append (record)_ 
 Append a new record to the Writer

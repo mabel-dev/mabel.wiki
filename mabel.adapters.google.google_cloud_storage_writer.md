@@ -1,4 +1,4 @@
-## _CLASS: GoogleCloudStorageWriter (project)_ 
+## _CLASS: GoogleCloudStorageWriter (project, credentials)_ 
 ## _commit (byte_data, override_blob_name)_ 
 
 
