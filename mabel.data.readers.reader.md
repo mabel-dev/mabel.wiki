@@ -37,15 +37,14 @@ Override the format detection - sometimes users know better.
 Split the task over multiple CPUs to improve throughput. Note that there are conditions that must be met for the multiprocessor to be safe which may mean even though this is set, data is accessed serially. 
 - **valid_dataset_prefixes**   -  list (optional)   
 Raises an error if the start of the dataset isn't on the list. The intended use is for situations where an external agent can initiate the request (such as the Query application). This allows a whitelist of allowable resources to be defined. 
-- **partitions**   -  list (optional)   partition_filter: tuple (optional) 
-provide a hint on how to filter the partitions, this may be ignored.
+- **partitions**   -  list (optional)   
+List of folder names, with datetime placeholders, to use to build a path to the data files. 
+- **partition_filter**   -  tuple (optional)   
+Provide a hint on how to filter the partitions, as a single tuple in DNF notiation, this may be ignored.
  
 ### Returns 
  
-- **DictSet**  
- 
-### Raises 
- 
+- **DictSet**   
 ## _CLASS: _LowLevelReader (reader_class, freshness_limit, select, filters, override_format, cursor, multiprocess)_ 
 
 
