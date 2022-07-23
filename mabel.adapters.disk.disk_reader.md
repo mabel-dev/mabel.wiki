@@ -1,7 +1,7 @@
 ## _CLASS: DiskReader ()_ 
 File System Reader 
 ## _get_blobs_at_path (path)_ 
-## _get_blob_stream (blob_name)_ 
+## _get_blob_bytes (blob_name)_ 
 
 
 ***

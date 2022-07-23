@@ -20,7 +20,9 @@ The component used to commit data, the default writer is the NullWriter
 raw_path: boolean (optional) 
 Don't automatically add any date parts to dataset names 
 - **index_on**   -  collection (optional)   
-Index on these columns, the default is to not index
+Index on these columns, the default is to not index 
+- **metadata**   -  dict (optional)   
+data to write into the frame.complete file
  
 ### Note 
  
